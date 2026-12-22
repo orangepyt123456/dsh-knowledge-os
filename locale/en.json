@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Knowledge Platform OS",
+    "description": "Collect and read source material, ask DSH about selected text, keep notes, plan study in a calendar, review with spaced repetition, and take automatically generated quizzes — powered by DSH's configured model and account.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "dsh-knowledge-os",
+  "version": "0.2.0",
+  "description": "知识平台 OS：DeepSeek Harness 的本地学习工作台，支持 AI 解析讲义、划词答疑、笔记、知识图谱、学习日历与智能检测。",
+  "license": "MIT",
+  "author": "orangepyt123456",
+  "homepage": "https://github.com/orangepyt123456/dsh-knowledge-os#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orangepyt123456/dsh-knowledge-os.git"
+  },
+  "bugs": {
+    "url": "https://github.com/orangepyt123456/dsh-knowledge-os/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "learning",
+    "knowledge-management",
+    "spaced-repetition",
+    "ocr"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "icon": "icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "INSTALL_AGENT.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "start": "node lib/index.js",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/deep.js && node --check lib/readers.js && node --check lib/math.js && node --check lib/media.js",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm test"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@napi-rs/canvas": "1.2.1",
+    "jszip": "^3.10.1",
+    "katex": "^0.19.1",
+    "linkedom": "^0.18.12",
+    "mammoth": "^1.11.0",
+    "pdf-parse": "1.1.1",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "^1.66.1",
+    "ts-fsrs": "^5.2.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

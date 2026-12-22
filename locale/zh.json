@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "知识平台 OS",
+    "description": "在 DSH 内完成资料收集、阅读、划词提问、笔记、学习日历、间隔复习与自动检测。由 DSH 的模型与账号驱动，无需另行配置 API。",
+    "detail": "docs/DETAIL.md"
+  }
+}

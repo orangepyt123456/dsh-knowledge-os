@@ -1,0 +1,6 @@
+# Knowledge OS bundle row. The Host half serves /api/knowledge-platform and
+# uses DSH's configured model/provider. The Client half adds the sidebar entry
+# and renders the full workspace in the main slot.
+- insert:
+    - id: knowledge-os
+      name: dsh-knowledge-os
