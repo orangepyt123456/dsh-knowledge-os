@@ -96,7 +96,7 @@ DSH 会读安装指南、安装/启用插件并提示你重启 DSH Desktop。重
 ## 🩺 常见问题
 
 - **左侧没有「知识平台」？** 确认 DSH Desktop 版本为 0.3.x，插件管理器中 `dsh-knowledge-os` 已启用，然后完全退出并重启 DSH Desktop；旧版 0.2 与此版本不兼容。
-- **扫描件或图片识别失败？** 在 DSH 聊天里也能正常识图说明模型可用；若当前模型不支持图片，请换支持视觉的模型，或粘贴文字/用文字版 PDF。加密、损坏或旧式 `.doc/.ppt`、EPUB 请先转换。
+- **扫描件或图片识别失败？** 在 DSH 聊天里也能正常识图说明模型可用；若当前模型不支持图片，请换支持视觉的模型，或粘贴文字/用文字版 PDF。加密、损坏或旧式 `.doc/.ppt/.xls`、EPUB 请先转换。
 - **某些网页仍抓不到？** 先看导入框的红色错误说明；需要登录的动态文档不是抓取问题而是权限/验证边界，请登录后复制或导出为 PDF / 图片再导入。
 - **如何备份？** 退出 DSH 后复制整个 `~/.dsh/knowledge-os/` 文件夹即可；插件重装不会删除它。
 - **会不会覆盖旧数据？** 0.2.0 起默认使用上述独立用户目录。若你是从开发版升级而来，安装指南要求先备份再迁移，不会清空原数据。
@@ -118,4 +118,4 @@ npm pack            # 产出可安装的 dsh-knowledge-os-0.2.0.tgz
 
 ## 📄 License
 
-MIT © orangepyt123456。内置或依赖的开源项目（Mozilla Readability、PDF.js、KaTeX、Mammoth、SheetJS、JSZip、TS-FSRS、Playwright、LinkeDOM 等）遵循各自许可证。
+MIT © orangepyt123456。内置或依赖的开源项目（Mozilla Readability、PDF.js、KaTeX、Mammoth、ExcelJS、JSZip、TS-FSRS、Playwright、LinkeDOM 等）遵循各自许可证。

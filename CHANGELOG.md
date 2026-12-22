@@ -16,7 +16,7 @@
 - 学习数据迁移到独立用户目录 `~/.dsh/knowledge-os/`，不再随插件目录更新被覆盖或删除。
 - `package.json` 补齐 `engines.dsh`、开源许可证、仓库信息与发布文件白名单；版本与 VERSION 同为 0.2.0。
 - 将 `pdfjs-dist` 升级到 6.5.438，使用其预编译 Node 原生 canvas 路径栅格化 PDF；不再触发旧组合的内存访问冲突。
-- 用 SheetJS 官方修复版（0.20.3）替代有安全公告的 xlsx 0.18.5，`npm audit --omit=dev` 为 0。
+- 用 npm 可安装的 ExcelJS 4.4.0 替代有安全公告的 xlsx 0.18.5；通过 `overrides` 升级其 `unzipper` / `uuid` 传递依赖，`npm audit --omit=dev` 为 0。旧版 `.xls` 请另存为 `.xlsx`。
 
 ### 修复
 

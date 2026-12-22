@@ -106,10 +106,12 @@ test('reader extractors: text, markdown, html, docx, pptx, xlsx, pdf', async () 
   const pptxOut = await readers.extractFromFile(await pptx.generateAsync({ type: 'nodebuffer' }), '演示.pptx', '');
   assert.match(pptxOut.content, /注意力机制/); assert.match(pptxOut.content, /Query、Key、Value/);
 
-  const XLSX = (await import('xlsx')).default ?? await import('xlsx');
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['概念', '解释'], ['反向传播', '用链式法则计算梯度']]), '速查');
-  const xlsx = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
+  const ExcelJS = (await import('exceljs')).default;
+  const wb = new ExcelJS.Workbook();
+  const sheet = wb.addWorksheet('速查');
+  sheet.addRow(['概念', '解释']);
+  sheet.addRow(['反向传播', '用链式法则计算梯度']);
+  const xlsx = Buffer.from(await wb.xlsx.writeBuffer());
   const xlsxOut = await readers.extractFromFile(xlsx, '公式.xlsx', '');
   assert.match(xlsxOut.content, /反向传播/); assert.match(xlsxOut.content, /工作表：速查/);
 
