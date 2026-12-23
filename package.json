@@ -1,7 +1,7 @@
 {
   "name": "dsh-knowledge-os",
-  "version": "0.2.0",
-  "description": "知识平台 OS：DeepSeek Harness 的本地学习工作台，支持 AI 解析讲义、划词答疑、笔记、知识图谱、学习日历与智能检测。",
+  "version": "0.3.0",
+  "description": "知识平台 OS：DeepSeek Harness 的本地学习工作台，支持 DSH 联网 AI 搜索、带来源预览的投递、AI 解析讲义、划词答疑、笔记、知识图谱、学习日历与智能检测。",
   "license": "MIT",
   "author": "orangepyt123456",
   "homepage": "https://github.com/orangepyt123456/dsh-knowledge-os#readme",
@@ -60,13 +60,14 @@
   },
   "scripts": {
     "start": "node lib/index.js",
-    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/deep.js && node --check lib/readers.js && node --check lib/math.js && node --check lib/media.js",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/deep.js && node --check lib/readers.js && node --check lib/math.js && node --check lib/media.js && node --check lib/search.js",
     "test": "node --test test/*.test.mjs",
     "prepack": "npm test"
   },
   "overrides": {
     "unzipper": "0.12.5",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "domutils": "4.1.2"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
